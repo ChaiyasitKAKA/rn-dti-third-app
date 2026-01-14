@@ -1,24 +1,30 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+import { Stack } from "expo-router";
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <Stack>
+      <Stack.Screen name="singin" options={{
+        headerBackButtonDisplayMode: "minimal", //for iOS style
+        //headerShown: false,//hide header
+        title: "Sing In SAU",
+
+      }} />
+      <Stack.Screen name="singup" options={{
+        title: "Sing Up SAU",
+        headerTitleAlign: "center",
+      }} />
+      <Stack.Screen name="index"
+        options={{
+          title: "Welcome to SAU",
+          headerTitleAlign: "center",
+          headerStyle: {
+            backgroundColor: '#ffcc00',
+          },
+          headerTitleStyle: {
+            fontWeight: 'bold',
+            color: '#0000ff',
+          },
+        }} />
+    </Stack>
   );
 }
